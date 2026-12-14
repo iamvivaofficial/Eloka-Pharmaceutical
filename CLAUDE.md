@@ -20,7 +20,8 @@ It is B2B only: it supplies licensed pharmacies, hospitals and clinics. No onlin
 
 ## Open items before launch
 - `images/hero-family.jpg` is a watermarked Vecteezy preview: replace with the licensed clean file
-- `images/artemether-injection.jpg` shows an Arrow Pharm Group pack: replace with Eloka's own pack photo
+- Ceftamak 1 g card (replaced the Artemether card, whose photo was an Arrow Pharm Group pack) shows "NAFDAC TBC": get the real NAFDAC number from the client
+- Address mismatch: footer says 30 Ugboma Street, the Ceftamak pack says 31: confirm with the client
 - Contact form does not send yet: needs a form service (e.g. Formspree or Netlify Forms)
 - info@, sales@ and safety@elokapharmaceuticals.com mailboxes and the domain must be set up
 - Confirm postcode (likely 431104) and add a real logo + favicon (header mark is a placeholder)
