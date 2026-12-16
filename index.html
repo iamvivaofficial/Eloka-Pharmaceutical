@@ -24,22 +24,70 @@ a{color:#065F46}a:hover{color:#064E3B}
 h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>
+/* Responsive layout */
+img{max-width:100%}
+body{overflow-wrap:break-word}
+h1{font-size:clamp(40px,8.4vw,64px)!important}
+h2{font-size:clamp(30px,5.6vw,46px)!important}
+h2.h2-sm{font-size:clamp(27px,4.8vw,40px)!important}
+.menu-btn{display:none}
+input,select,textarea{font-size:16px!important;min-width:0;width:100%;box-sizing:border-box}
+@media (max-width:1024px){
+  .sec{padding-top:80px!important;padding-bottom:80px!important}
+  .hero{padding-top:64px!important;padding-bottom:80px!important;gap:44px!important}
+  .hero-img{height:400px!important}
+}
+@media (max-width:760px){
+  .hdr{flex-wrap:nowrap!important;padding:14px 16px!important}
+  .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 11px;border:0;border-radius:14px;background:#D9F7E8;cursor:pointer;flex-shrink:0}
+  .menu-btn span{display:block;height:2.5px;border-radius:2px;background:#065F46;transition:transform .2s,opacity .2s}
+  #site-header.open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  #site-header.open .menu-btn span:nth-child(2){opacity:0}
+  #site-header.open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  #site-header{position:relative}
+  .nav{display:none!important;position:absolute;left:0;right:0;top:100%;z-index:50;background:#FFFFFF;flex-direction:column;align-items:stretch!important;gap:0!important;padding:6px 16px 18px;box-shadow:0 14px 24px rgba(3,43,33,.12);font-size:17px!important}
+  #site-header.open .nav{display:flex!important}
+  .nav a{padding:14px 4px;border-bottom:1px solid #E6ECEA}
+  .nav a.nav-cta{margin-top:14px;border-bottom:0;text-align:center;padding:15px 22px!important}
+  .sec{padding:64px 16px!important}
+  .sec-cta{padding:0 16px 64px!important}
+  .hero{padding:44px 16px 60px!important;gap:36px!important}
+  .hero-img{height:320px!important}
+  .lead{font-size:18px!important}
+  .hl{display:grid!important;grid-template-columns:1fr 1fr;gap:14px 18px!important;padding:20px 16px!important;font-size:14px!important}
+  .cta{padding:40px 26px!important;border-radius:26px!important}
+  .qcard{padding:26px!important}
+  .pimg{height:220px!important}
+  #enquiry-form{padding:24px 20px!important;border-radius:24px!important}
+  footer>div{padding:44px 16px 28px!important}
+  footer nav{gap:4px!important}
+  footer nav a{padding:6px 0}
+}
+@media (max-width:420px){
+  .hero-img{height:260px!important}
+  .hero-badge{left:4px!important;bottom:30px!important;padding:10px 14px!important}
+  .hl{grid-template-columns:1fr;font-size:15px!important}
+  .hero a,.cta a,#enquiry-form button{flex:1 1 100%;text-align:center;align-self:stretch!important}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0F1F1A; background: #FFFFFF; width: 100%; overflow-x: hidden">
 
-<header style="background: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<header id="site-header" style="background: #FFFFFF">
+<div class="hdr" style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F1F1A">
 <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#065F46"></circle><circle cx="29" cy="11" r="6" fill="#FFC93C"></circle><path d="M13 12h13M13 20h10M13 28h13M13 12v16" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round"></path></svg>
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em">Eloka Pharmaceuticals</span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px; font-weight: 600">
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav id="main-nav" class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px; font-weight: 600">
 <a href="#about" style="color: #0F1F1A; text-decoration: none">About</a>
 <a href="#quality" style="color: #0F1F1A; text-decoration: none">Quality</a>
 <a href="#products" style="color: #0F1F1A; text-decoration: none">Products</a>
 <a href="#contact" style="color: #0F1F1A; text-decoration: none">Contact</a>
-<a href="#contact" style="background: #FFC93C; color: #0F1F1A; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700">Order wholesale</a>
+<a href="#contact" style="background: #FFC93C; color: #0F1F1A; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700" class="nav-cta">Order wholesale</a>
 </nav>
 </div>
 </header>
@@ -47,20 +95,20 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <section id="top" style="background: #065F46; position: relative; overflow: hidden">
 <div style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #FFC93C; opacity: 0.16; right: -140px; top: -160px" aria-hidden="true"></div>
 <div style="position: absolute; width: 220px; height: 220px; border-radius: 50%; background: #FF7A59; opacity: 0.22; left: -80px; bottom: -90px" aria-hidden="true"></div>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 26px; color: #FFFFFF">
+<div class="hero" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 26px; color: #FFFFFF">
 <span style="align-self: flex-start; background: rgba(255,255,255,0.14); color: #FFFFFF; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px">PCN-licensed · NAFDAC-registered</span>
 <h1 style="margin: 0; font-size: 64px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700">Quality medicines, <span style="color: #FFC93C">healthier families.</span></h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #D6F2E6; max-width: 520px">Trusted supply of NAFDAC-registered medicines to hospitals, clinics and pharmacies across Nigeria.</p>
+<p class="lead" style="margin: 0; font-size: 20px; line-height: 1.55; color: #D6F2E6; max-width: 520px">Trusted supply of NAFDAC-registered medicines to hospitals, clinics and pharmacies across Nigeria.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 6px">
 <a href="#products" style="background: #FFC93C; color: #0F1F1A; text-decoration: none; padding: 17px 28px; border-radius: 999px; font-weight: 700; font-size: 16px">Explore products</a>
 <a href="#contact" style="background: transparent; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; border: 2px solid rgba(255,255,255,0.6)">Wholesale enquiry</a>
 </div>
 </div>
-<div style="flex: 1 1 440px; min-width: 0; position: relative; padding: 18px">
+<div class="hero-media" style="flex: 1 1 360px; min-width: 0; position: relative; padding: 18px">
 <div style="position: absolute; inset: 0 40px 40px 0; border-radius: 32px; background: #FFC93C" aria-hidden="true"></div>
-<img src="images/hero-family.jpg" alt="Smiling family of three — father, son and mother — together at home" style="position: relative; width: 100%; height: 460px; object-fit: cover; object-position: center 30%; display: block; border-radius: 28px">
-<div style="position: absolute; left: -6px; bottom: 44px; background: #FFFFFF; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px">
+<img src="images/hero-family.jpg" alt="Smiling family of three — father, son and mother — together at home" class="hero-img" style="position: relative; width: 100%; height: 460px; object-fit: cover; object-position: center 30%; display: block; border-radius: 28px">
+<div class="hero-badge" style="position: absolute; left: -6px; bottom: 44px; background: #FFFFFF; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 12px">
 <span style="width: 40px; height: 40px; border-radius: 50%; background: #D9F7E8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#065F46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
 <span style="display: flex; flex-direction: column"><strong style="font-size: 15px; color: #0F1F1A">6 registered products</strong><span style="font-size: 13px; color: #4B5B56">Verified with NAFDAC</span></span>
 </div>
@@ -69,7 +117,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </section>
 
 <section aria-label="Highlights" style="background: #FFC93C">
-<div style="max-width: 1240px; margin: 0 auto; padding: 26px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; font-weight: 700; font-size: 16px; color: #0F1F1A">
+<div class="hl" style="max-width: 1240px; margin: 0 auto; padding: 26px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; font-weight: 700; font-size: 16px; color: #0F1F1A">
 <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg>PCN-licensed premises</span>
 <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>NAFDAC-registered products</span>
 <span style="display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>Pharmacist-supervised</span>
@@ -77,34 +125,34 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </div>
 </section>
 
-<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<section id="about" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div style="flex: 1.2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #E2552F">About us</span>
 <h2 style="margin: 0; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em">Strengthening Nigeria's healthcare supply chain.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3C4C47; max-width: 580px">A licensed distributor and importer in Ogbaru, Anambra State, supplying accredited hospitals, clinics and pharmacies, in full compliance with PCN and NAFDAC guidelines.</p>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 180px; background: #D9F7E8; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #065F46">PCN premises reg.</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">ANA202651DEF9</span></div>
-<div style="flex: 1 1 180px; background: #FFF1C9; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #7A5300">CAC registration</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">RC 1071201</span></div>
+<div style="flex: 1 1 160px; background: #D9F7E8; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #065F46">PCN premises reg.</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">ANA202651DEF9</span></div>
+<div style="flex: 1 1 160px; background: #FFF1C9; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #7A5300">CAC registration</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">RC 1071201</span></div>
 <div style="flex: 1 1 100%; background: #E3F0FF; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #1D4F91">Pharmacist-led</span><span style="font-size: 16px; line-height: 1.5">Overseen by our Superintendent Pharmacist and Pharmacist Director.</span></div>
 </div>
 </section>
 
 <section id="quality" style="background: #F2FBF6">
-<div style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 44px">
+<div class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 44px">
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #E2552F">Our quality process</span>
 <h2 style="margin: 0; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em">Safe. Pure. Effective.</h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 22px">
-<div style="flex: 1 1 300px; background: #065F46; color: #FFFFFF; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFC93C; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><h3 style="margin: 0; font-size: 23px">Registration verified</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6F2E6">Every product's NAFDAC registration is checked before it enters our supply chain.</p></div>
-<div style="flex: 1 1 300px; background: #FFC93C; color: #0F1F1A; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M8 20v-6h8v6"></path></svg></span><h3 style="margin: 0; font-size: 23px">Controlled storage</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A2E05">Warehouse conditions are inspected to protect every product until delivery.</p></div>
-<div style="flex: 1 1 300px; background: #FF7A59; color: #0F1F1A; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></span><h3 style="margin: 0; font-size: 23px">Pharmacist oversight</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B1408">Every check runs under the supervision of our licensed Superintendent Pharmacist.</p></div>
+<div style="flex: 1 1 300px; background: #065F46; color: #FFFFFF; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 14px" class="qcard"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFC93C; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><h3 style="margin: 0; font-size: 23px">Registration verified</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6F2E6">Every product's NAFDAC registration is checked before it enters our supply chain.</p></div>
+<div style="flex: 1 1 300px; background: #FFC93C; color: #0F1F1A; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 14px" class="qcard"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M8 20v-6h8v6"></path></svg></span><h3 style="margin: 0; font-size: 23px">Controlled storage</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A2E05">Warehouse conditions are inspected to protect every product until delivery.</p></div>
+<div style="flex: 1 1 300px; background: #FF7A59; color: #0F1F1A; border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 14px" class="qcard"><span style="width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></span><h3 style="margin: 0; font-size: 23px">Pharmacist oversight</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B1408">Every check runs under the supervision of our licensed Superintendent Pharmacist.</p></div>
 </div>
 </div>
 </section>
 
-<section id="products" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 36px">
+<section id="products" class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #E2552F">Product catalog</span>
@@ -117,21 +165,21 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 22px">
-<article style="flex: 1 1 340px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div style="height: 250px; background: #D9F7E8; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/ceftamak-plus.jpg" alt="Ceftamak Plus pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Ceftamak Plus Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Ceftriaxone 1 g + Sulbactam 0.5 g · I.V.</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #065F46; background: #D9F7E8; padding: 6px 12px; border-radius: 999px">NAFDAC B4-2370</span></div></article>
-<article style="flex: 1 1 340px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div style="height: 250px; background: #D9F7E8; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/ceftamak-injection.jpg" alt="Ceftamak Ceftriaxone for Injection 1 g pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Ceftamak Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Ceftriaxone 1 g + 10 mL sterile water · I.V.</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #065F46; background: #D9F7E8; padding: 6px 12px; border-radius: 999px">NAFDAC TBC</span><!-- TODO: replace TBC with Ceftamak 1 g NAFDAC registration number from the client --></div></article>
-<article style="flex: 1 1 340px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div style="height: 250px; background: #FFF1C9; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/radiant-at-60mg.jpg" alt="Radiant-AT pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Radiant-AT · Artesunate 60 mg</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Powder for injection · I.M./I.V. combipack</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #7A5300; background: #FFF1C9; padding: 6px 12px; border-radius: 999px">NAFDAC A4-101717</span></div></article>
-<article style="flex: 1 1 340px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div style="height: 250px; background: #FFF1C9; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/radiant-120mg.jpg" alt="Radiant-120 pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Radiant-120 · Artesunate 120 mg</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Powder for injection · I.M./I.V. combipack</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #7A5300; background: #FFF1C9; padding: 6px 12px; border-radius: 999px">NAFDAC A4-101719</span></div></article>
-<article style="flex: 1 1 340px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div style="height: 250px; background: #E3F0FF; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/magfin-injection.jpg" alt="Magfin pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Magfin Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Magnesium sulphate 50% w/v · 10 × 10 mL</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #1D4F91; background: #E3F0FF; padding: 6px 12px; border-radius: 999px">NAFDAC A4-2822</span></div></article>
-<article style="flex: 1 1 340px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div style="height: 250px; background: #E3F0FF; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/fecaine-injection.jpg" alt="Fecaine pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Fecaine Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Lidocaine 2% · 50 mL vial</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #1D4F91; background: #E3F0FF; padding: 6px 12px; border-radius: 999px">NAFDAC A4-0912</span></div></article>
+<article style="flex: 1 1 300px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div class="pimg" style="height: 250px; background: #D9F7E8; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/ceftamak-plus.jpg" alt="Ceftamak Plus pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Ceftamak Plus Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Ceftriaxone 1 g + Sulbactam 0.5 g · I.V.</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #065F46; background: #D9F7E8; padding: 6px 12px; border-radius: 999px">NAFDAC B4-2370</span></div></article>
+<article style="flex: 1 1 300px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div class="pimg" style="height: 250px; background: #D9F7E8; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/ceftamak-injection.jpg" alt="Ceftamak Ceftriaxone for Injection 1 g pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Ceftamak Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Ceftriaxone 1 g + 10 mL sterile water · I.V.</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #065F46; background: #D9F7E8; padding: 6px 12px; border-radius: 999px">NAFDAC TBC</span><!-- TODO: replace TBC with Ceftamak 1 g NAFDAC registration number from the client --></div></article>
+<article style="flex: 1 1 300px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div class="pimg" style="height: 250px; background: #FFF1C9; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/radiant-at-60mg.jpg" alt="Radiant-AT pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Radiant-AT · Artesunate 60 mg</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Powder for injection · I.M./I.V. combipack</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #7A5300; background: #FFF1C9; padding: 6px 12px; border-radius: 999px">NAFDAC A4-101717</span></div></article>
+<article style="flex: 1 1 300px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div class="pimg" style="height: 250px; background: #FFF1C9; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/radiant-120mg.jpg" alt="Radiant-120 pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Radiant-120 · Artesunate 120 mg</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Powder for injection · I.M./I.V. combipack</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #7A5300; background: #FFF1C9; padding: 6px 12px; border-radius: 999px">NAFDAC A4-101719</span></div></article>
+<article style="flex: 1 1 300px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div class="pimg" style="height: 250px; background: #E3F0FF; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/magfin-injection.jpg" alt="Magfin pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Magfin Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Magnesium sulphate 50% w/v · 10 × 10 mL</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #1D4F91; background: #E3F0FF; padding: 6px 12px; border-radius: 999px">NAFDAC A4-2822</span></div></article>
+<article style="flex: 1 1 300px; min-width: 0; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E6ECEA"><div class="pimg" style="height: 250px; background: #E3F0FF; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="images/fecaine-injection.jpg" alt="Fecaine pack" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px"></div><div style="padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1"><h3 style="margin: 0; font-size: 22px">Fecaine Injection</h3><p style="margin: 0; font-size: 15px; color: #4B5B56">Lidocaine 2% · 50 mL vial</p><span style="align-self: flex-start; margin-top: 8px; font-size: 13px; font-weight: 700; color: #1D4F91; background: #E3F0FF; padding: 6px 12px; border-radius: 999px">NAFDAC A4-0912</span></div></article>
 </div>
 <div style="background: #FFF8E7; border-radius: 18px; padding: 18px 22px; font-size: 14px; line-height: 1.6; color: #5A4214"><strong style="color: #3F2E0B">For healthcare professionals:</strong> The product information listed in this catalog is intended strictly for licensed healthcare practitioners, pharmacists and accredited medical institutions in Nigeria, for reference and wholesale procurement enquiries. Product availability is subject to regulatory verification. For wholesale orders, medical information or pharmacovigilance reporting, contact our QPPV: <a href="mailto:nunnybest2005@yahoo.com" style="color: #5A4214">nunnybest2005@yahoo.com</a> · 0803 494 7456</div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 24px 100px">
-<div style="background: #FF7A59; border-radius: 32px; padding: 56px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; position: relative; overflow: hidden">
+<section class="sec-cta" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 100px">
+<div class="cta" style="background: #FF7A59; border-radius: 32px; padding: 56px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; position: relative; overflow: hidden">
 <div style="position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #FFC93C; right: -60px; bottom: -120px" aria-hidden="true"></div>
-<div style="position: relative; flex: 1 1 480px; display: flex; flex-direction: column; gap: 10px; color: #0F1F1A">
-<h2 style="margin: 0; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em">Stock your pharmacy or hospital with Eloka.</h2>
+<div style="position: relative; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; color: #0F1F1A">
+<h2 class="h2-sm" style="margin: 0; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em">Stock your pharmacy or hospital with Eloka.</h2>
 <p style="margin: 0; font-size: 17px; color: #3B1408">Supplied on verification of a valid practice licence.</p>
 </div>
 <a href="#contact" style="position: relative; background: #0F1F1A; color: #FFFFFF; text-decoration: none; padding: 18px 30px; border-radius: 999px; font-weight: 700; font-size: 16px">Place a wholesale enquiry</a>
@@ -139,17 +187,17 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </section>
 
 <section id="contact" style="background: #065F46; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div class="sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC93C">Contact us</span>
 <h2 style="margin: 0; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em">Let's talk supply.</h2>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
 <div style="background: rgba(255,255,255,0.1); border-radius: 18px; padding: 16px 20px"><strong style="color: #FFC93C; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Head office / warehouse</strong><br>30 Ugboma Street, Okoti Odekpe, Ogbaru LGA, Anambra State</div>
-<div style="background: rgba(255,255,255,0.1); border-radius: 18px; padding: 16px 20px"><strong style="color: #FFC93C; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Call us</strong><br>+234 803 494 7456 · +234 803 667 8772</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 18px; padding: 16px 20px"><strong style="color: #FFC93C; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Call us</strong><br><a href="tel:+2348034947456" style="color: #FFFFFF">+234 803 494 7456</a> · <a href="tel:+2348036678772" style="color: #FFFFFF">+234 803 667 8772</a></div>
 <div style="background: rgba(255,255,255,0.1); border-radius: 18px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><strong style="color: #FFC93C; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Email</strong><span>General: <a href="mailto:info@elokapharmaceuticals.com" style="color: #FFFFFF">info@elokapharmaceuticals.com</a></span><span>Orders: <a href="mailto:sales@elokapharmaceuticals.com" style="color: #FFFFFF">sales@elokapharmaceuticals.com</a></span><span>ADR reporting: <a href="mailto:safety@elokapharmaceuticals.com" style="color: #FFFFFF">safety@elokapharmaceuticals.com</a></span></div>
 </div>
 </div>
-<form id="enquiry-form" style="flex: 1.2 1 440px; min-width: 0; background: #FFFFFF; color: #0F1F1A; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; gap: 16px; align-self: flex-start">
+<form id="enquiry-form" style="flex: 1.2 1 400px; min-width: 0; background: #FFFFFF; color: #0F1F1A; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; gap: 16px; align-self: flex-start">
 <h3 style="margin: 0; font-size: 24px">Send an enquiry</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <label style="flex: 1 1 190px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Full name<input type="text" name="name" autocomplete="name" required style="font: inherit; font-weight: 400; padding: 13px 16px; border: 0; border-radius: 14px; background: #F2F5F4"></label>
@@ -223,6 +271,21 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
       })
       .finally(function () { btn.disabled = false; });
   });
+})();
+</script>
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  var btn = header && header.querySelector('.menu-btn');
+  if (!btn) return;
+  function setOpen(open) {
+    header.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { setOpen(!header.classList.contains('open')); });
+  header.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
 </body>
